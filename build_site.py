@@ -15,11 +15,11 @@ ASM = PM["assumptions"]
 
 NAV = lambda base="": f"""
 <nav class="top"><div class="wrap">
-  <a class="brand" href="{base or 'index.html'}">Nischal Malla</a><span class="tag">Operations · Analytics · AI · Product</span>
-  <div class="links"><a href="index.html#work">Work</a><a href="projects.html">Analytics</a><a href="pm.html">Product case</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  <a class="brand" href="{base or 'index.html'}">Nischal Malla</a><span class="tag">Operations · Supply chain · Analytics · AI</span>
+  <div class="links"><a href="index.html#work">Work</a><a href="projects.html">Analytics</a><a href="pm.html">Product case</a><a href="resume.html">Résumé</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
   <button type="button" id="theme" class="theme">Dark mode</button></div></div></nav>"""
 
-FOOT = f"""<footer><div class="wrap"><span>© Nischal Malla. Case-study data is synthetic unless stated. Figures from my employers are not shown.</span><span><a href="{C.LINKEDIN}" rel="noopener">LinkedIn</a></span></div></footer>"""
+FOOT = f"""<footer><div class="wrap"><span>© Nischal Malla. Case-study data is synthetic unless stated. Employer data is not shown.</span><span><a href="{C.LINKEDIN}" rel="noopener">LinkedIn</a></span></div></footer>"""
 
 # ------------------------------------------------------------------ HOME
 sc_k, prob = SC["kpis"], SC["problem"]
@@ -27,16 +27,18 @@ ytd = FN["ytd"]["total"]; eb_gap = (ytd["ebitda_bud"] - ytd["ebitda_act"]) / 1e6
 fl_pb = FL["payback_default"]["Long-haul"]["payback"]
 fl_urb = FL["stats"]["lane"]["Urban"]["diff"]
 skills = {
- "SQL": ("At Amazon I analyze SQL-driven event data and turn it into client-ready reports. In my case studies: recursive-CTE cohorts, window functions, ABC classification and EBITDA bridges.", "See the SQL in the case studies", "projects.html#business-analysis"),
- "Tableau": ("I build and maintain Tableau and Excel dashboards that track operational metrics and action items for tiered decision-making at Amazon.", "How I design charts", "projects.html#visualization"),
+ "SQL": ("At Amazon I led post-event analysis in SQL and turned it into client-ready reports. In my case studies: recursive-CTE cohorts, window functions, ABC classification and EBITDA bridges.", "See the SQL in the case studies", "projects.html#business-analysis"),
+ "Tableau": ("At Amazon I designed and deployed Tableau and Excel dashboards that consolidated data for leadership review and improved visibility into logistics performance by 15%.", "How I design charts", "projects.html#visualization"),
  "Excel": ("Daily tool for budgets, action logs and KPI tracking across a $3.5M+ program budget.", "See a budget vs actual analysis", "projects.html#finance"),
+ "Distribution operations": ("Leading the greenfield launch and buildout of a 1.2M-square-foot distribution facility with 700+ employees: workflows, labor plans, operating standards, KPIs and escalation paths.", "Experience", "#experience"),
+ "Network design tools": ("Supply chain network design and optimization platforms on my résumé: Coupa Supply Chain Optimization, AIMMS, Optilogic and Lyric. The case studies show the methods underneath: inventory simulation, fleet economics and unit-cost modeling.", "Supplier and inventory case study", "projects.html#supply-chain"),
  "Power BI": ("At Keller Williams I built Power BI and Excel dashboards to log action items, track ROI and escalate risks, cutting manual reporting by 20%.", "Experience", "#experience"),
  "Python": ("pandas, NumPy and scikit-learn for forecasting backtests, Monte Carlo simulation, bootstrap intervals and the AI threshold model in my product case.", "See the Python analyses", "projects.html#supply-chain"),
  "Forecasting": ("Rolling-origin backtests against a naive baseline, with prediction intervals and scenarios.", "See the forecast backtests", "projects.html#finance"),
- "Lean and process design": ("I applied lean methodology and process design to coordinate events across five fulfillment centers, improving coordination efficiency by 20%.", "Experience", "#experience"),
- "Change control and budgets": ("Managed timelines, vendors and a $3.5M+ budget under change control, keeping delivery on time and compliant.", "Experience", "#experience"),
- "Risk escalation": ("I keep action and risk logs and escalate to senior management early, with a recommendation attached.", "Experience", "#experience"),
- "Stakeholder management": ("Facilitated meetings across HR, Marketing and Finance, documented outcomes in Confluence and drafted leadership communications.", "Experience", "#experience"),
+ "Lean and process design": ("I used process optimization and data analysis to plan and run leadership events at five Amazon fulfillment centers, with SAP and MS Teams tying logistics, communications and reporting together.", "Experience", "#experience"),
+ "Change control and budgets": ("At Amazon I oversaw timelines, vendor coordination and budget tracking ($3.5M+), and delivered to company standards.", "Experience", "#experience"),
+ "Risk escalation": ("I build escalation mechanisms into site operations: clear KPIs, early flags and a recommendation attached to every escalation.", "Experience", "#experience"),
+ "Stakeholder management": ("I partner with site leadership, client stakeholders, HR, recruiting, safety and training at Eclipse Advantage, and I worked with HR, Marketing and Finance at Amazon.", "Experience", "#experience"),
  "Supply chain and logistics": ("Fulfillment-center operations by day. In the case studies: supplier OTIF scorecards, safety stock simulation and fleet cost per mile.", "Supplier performance case study", "projects.html#supply-chain"),
  "Product requirements": ("I wrote a full product requirements case for an AI triage feature: problem, goals and non-goals, success metrics, risks and a phased rollout.", "Read the product case", "pm.html"),
  "Prioritization (RICE)": ("An editable RICE model ranks seven candidate features. Change reach, impact, confidence or effort and the ranking updates.", "Try the RICE model", "pm.html#prioritization"),
@@ -44,15 +46,15 @@ skills = {
  "AI feature evaluation": ("Confidence thresholds, precision floors and error costs decide what an AI feature may do on its own. Move the slider in the product case.", "Try the threshold simulator", "pm.html#simulator"),
  "AWS": ("AWS Certified Solutions Architect, Professional (2024). Cloud operations background alongside the operations work.", "Certifications", "#experience"),
 }
-groups = [("Operations and programs", ["Lean and process design", "Change control and budgets", "Risk escalation", "Stakeholder management", "Supply chain and logistics"]),
-          ("Data and analytics", ["SQL", "Tableau", "Excel", "Power BI", "Python", "Forecasting"]),
+groups = [("Operations and programs", ["Distribution operations", "Lean and process design", "Change control and budgets", "Risk escalation", "Stakeholder management", "Supply chain and logistics"]),
+          ("Data and analytics", ["SQL", "Tableau", "Excel", "Power BI", "Python", "Forecasting", "Network design tools"]),
           ("Product and AI", ["Product requirements", "Prioritization (RICE)", "Experiment design", "AI feature evaluation", "AWS"])]
 cols = "".join(f'<div class="col"><h3>{g}</h3><div class="chips">' + "".join(f'<button type="button" class="chip skill" data-k="{k}" aria-pressed="false">{k}</button>' for k in ks) + "</div></div>" for g, ks in groups)
-services = [("Program delivery", "Plan timelines, vendors and budgets, run change control, and keep stakeholders aligned from kickoff to close."),
+services = [("Distribution operations", "Launch and ramp large sites: workflows, labor plans, standard work, leadership structure and KPIs."),
             ("Operational analytics", "SQL, Tableau and Excel dashboards that turn event data into decisions and action items."),
-            ("Process design", "Lean methods to remove steps, clarify ownership and speed up coordination across sites."),
-            ("Risk and escalation", "Early risk logs, clear status updates and recommendations ready for senior management."),
-            ("Supply chain and logistics", "Supplier performance, inventory policy and fleet economics, from data to recommendation."),
+            ("Program delivery", "Timelines, vendors and budgets ($3.5M+) kept on track, with stakeholders aligned from kickoff to close."),
+            ("Process improvement", "Remove steps, clarify ownership and build the reporting that shows whether it worked."),
+            ("Supply chain and network strategy", "Supplier performance, inventory policy, fleet economics and network design tools, from data to recommendation."),
             ("AI-enabled operations", "Scoping AI features for operations teams: where they help, where they must not act alone.")]
 svc = "".join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in services)
 cards = [
@@ -76,15 +78,15 @@ home = f"""{NAV()}
 <main class="wrap">
 <header class="hero">
   <div class="mono-badge" aria-hidden="true">NM</div>
-  <div><p class="eyebrow">Operations Program Manager · Amazon</p>
+  <div><p class="eyebrow">Senior Operations Manager · Eclipse Advantage</p>
   <h1>Nischal Malla</h1>
-  <p class="lede">I run cross-functional programs across fulfillment operations and use SQL, Tableau and Python to turn operational data into decisions. Open to operations, analyst, AI and product roles.</p></div>
+  <p class="lede">I launch and run distribution operations: today a 1.2M-square-foot facility with 700+ employees, before that logistics analytics and programs across five Amazon fulfillment centers. I build the labor plans, KPIs and dashboards that take a site from ramp-up to stable volume. Open to operations, supply chain strategy, analyst, AI and product roles.</p></div>
 </header>
-<div class="stats"><div class="stat"><b>$3.5M+</b><span>program budget managed under change control</span></div><div class="stat"><b>5</b><span>fulfillment centers coordinated</span></div><div class="stat"><b>5</b><span>case studies: 4 analytics, 1 product</span></div></div>
-<div class="cta"><a class="btn primary" href="#work">View work</a><a class="btn" href="pm.html">Product case study</a><a class="btn" href="{C.LINKEDIN}" rel="noopener">LinkedIn</a><a class="btn" href="#contact">Contact</a></div>
+<div class="stats"><div class="stat"><b>1.2M sq ft</b><span>distribution facility launched, 700+ employees</span></div><div class="stat"><b>+15%</b><span>logistics visibility from Tableau and SQL dashboards</span></div><div class="stat"><b>$3.5M+</b><span>program budgets overseen at five fulfillment centers</span></div></div>
+<div class="cta"><a class="btn primary" href="#work">View work</a><a class="btn" href="resume.html">Résumé</a><a class="btn" href="pm.html">Product case study</a><a class="btn" href="{C.LINKEDIN}" rel="noopener">LinkedIn</a><a class="btn" href="#contact">Contact</a></div>
 
 <div class="flow"><h2>How I turn operations data into decisions</h2><div class="nodes">{node_html}</div>
-<p class="cap">One workflow, the tools I use in it every week. Each case study below runs the same loop on synthetic data.</p></div>
+<p class="cap">One workflow, with the tools I used in it at Amazon. Each case study below runs the same loop on synthetic data.</p></div>
 
 <section class="sec" id="work"><div class="sh"><span class="n">01</span><h2>Selected work</h2></div>
 <div class="feat">
@@ -108,14 +110,22 @@ home = f"""{NAV()}
 
 <section class="sec" id="experience"><div class="sh"><span class="n">03</span><h2>Experience</h2></div>
 <div class="timeline">
-<div class="job"><h3>Operations Program Manager, Amazon</h3><div class="when">May 2024 to present</div><ul>
-<li>Coordinate cross-functional events at five regional fulfillment centers with SAP and MS Teams, using lean methods to cut coordination effort by 20%.</li>
-<li>Manage timelines, vendors and a $3.5M+ budget under change control, on time and within corporate standards.</li>
-<li>Build Excel and Tableau dashboards that track operational metrics and action items for tiered decision-making.</li>
-<li>Analyze SQL event data into client-ready reports, escalate risks and recommend process changes for future programs.</li></ul></div>
+<div class="job"><h3>Senior Operations Manager, Eclipse Advantage</h3><div class="when">Sep 2026 to present</div><ul>
+<li>Leading the greenfield launch and operational buildout of a 1.2M-square-foot distribution facility: workflows, labor plans, operating standards, leadership structure and performance mechanisms.</li>
+<li>Directing operations for 700+ employees with accountability for staffing, productivity, safety, quality and training.</li>
+<li>Building the management systems for ramp-up: workforce allocation, KPI tracking, escalation and performance reporting.</li>
+<li>Using performance data to find capacity constraints, labor gaps and workflow bottlenecks during site ramp.</li></ul></div>
+<div class="job"><h3>Project Support Coordinator, P&amp;L Engineering</h3><div class="when">May 2026 to Sep 2026 · Remote</div><ul>
+<li>Oversaw day-to-day construction operations in Nepal remotely: schedules, workforce assignments and resource allocation.</li>
+<li>Directed communication between contractors, suppliers and field teams, and tracked expenses, procurement and labor utilization.</li></ul></div>
+<div class="job"><h3>Operations Manager, Amazon</h3><div class="when">May 2024 to Jul 2026</div><ul>
+<li>Planned and ran leadership and operations events at five regional fulfillment centers using SAP and MS Teams, improving coordination through process optimization and data analysis.</li>
+<li>Oversaw project timelines, vendor coordination and budget tracking ($3.5M+).</li>
+<li>Designed and deployed Excel and Tableau dashboards for leadership review, improving visibility into logistics performance by 15%.</li>
+<li>Led post-event SQL analysis and presented recommendations that senior management used to improve future events.</li></ul></div>
 <div class="job"><h3>Business Consultant, Keller Williams Realty</h3><div class="when">Dec 2021 to Jan 2024</div><ul>
 <li>Directed event coordination and technology integration across seven offices for 200+ stakeholders.</li>
-<li>Built Power BI and Excel dashboards to log actions, track ROI and escalate risks, reducing manual reporting by 20%.</li>
+<li>Built Power BI and Excel dashboards to track event ROI and operational efficiency, cutting manual reporting by 20%.</li>
 <li>Delivered projects ahead of schedule and under budget, lifting attendee satisfaction by 25%.</li></ul></div>
 <div class="job"><h3>Education</h3><div class="when">&nbsp;</div><ul>
 <li>MS, Information Technology, Illinois Institute of Technology (expected May 2027)</li>
@@ -130,14 +140,14 @@ home = f"""{NAV()}
 <div class="case" aria-live="polite"><h3 id="case-t"></h3><p id="case-p"></p><a id="case-l" href="#">Case study</a></div></section>
 
 <section class="sec about" id="contact"><div class="sh"><span class="n">05</span><h2>About and contact</h2></div>
-<p>I'm an operations program manager at Amazon. I coordinate programs across five fulfillment centers, manage a $3.5M+ budget under change control, and build the dashboards that decisions run on.</p>
-<p>Before that I was a business consultant at Keller Williams Realty, running events and technology across seven offices. I'm finishing an MS in Information Technology at Illinois Tech (May 2027) after an MBA in project management.</p>
-<p>I'm looking for operations, analyst, AI and product roles where program delivery and data work together.</p>
-<div class="contact"><code id="email-text">{C.EMAIL}</code><button type="button" id="copy-email" class="btn small">Copy email</button><a class="btn small" href="{C.LINKEDIN}" rel="noopener">LinkedIn</a></div></section>
+<p>I'm a senior operations manager leading the launch of a 1.2M-square-foot distribution facility with more than 700 employees. My job is to turn a new building into a stable, high-volume operation: workflows, labor plans, standard work, KPIs and the leaders who run them.</p>
+<p>Before that I spent two years at Amazon planning programs across five fulfillment centers and building the Tableau and SQL dashboards that improved logistics visibility by 15%. I'm finishing an MS in Information Technology at Illinois Tech (May 2027) after an MBA in project management.</p>
+<p>I'm looking for operations, supply chain strategy, analyst, AI and product roles where site leadership and data work together.</p>
+<div class="contact"><code id="email-text">{C.EMAIL}</code><button type="button" id="copy-email" class="btn small">Copy email</button><a class="btn small" href="resume.html">Résumé</a><a class="btn small" href="{C.LINKEDIN}" rel="noopener">LinkedIn</a></div></section>
 </main>{FOOT}
 <script id="hdata" type="application/json">{hdata}</script>
 <script>{open(f'{HERE}/page_home.js').read()}{C.THEME_JS}{C.COPY_JS}</script>"""
-open(f"{OUT}/index.frag.html", "w").write(C.fragment("Nischal Malla", "Operations program manager open to operations, analyst, AI and product roles: case studies in supply chain, fleet economics, finance, and an AI product spec.", home))
+open(f"{OUT}/index.frag.html", "w").write(C.fragment("Nischal Malla", "Senior operations manager launching a 1.2M-square-foot distribution facility, with supply chain, fleet, finance and AI product case studies. Open to operations, supply chain strategy, analyst, AI and product roles.", home))
 
 # ------------------------------------------------------------------ PM CASE
 grid = {}
@@ -248,7 +258,70 @@ rp("Open to mid-level data analyst roles.", "Open to operations, analyst, AI and
 rp("nischalmalla28@gmail.com", C.EMAIL)
 rp('<a href="https://www.linkedin.com/in/nischalmalla">linkedin.com/in/nischalmalla</a>', f'<a href="{C.LINKEDIN}">linkedin.com/in/nischal-malla</a>')
 open(f"{OUT}/projects.frag.html", "w").write(p)
-for n in ("index", "pm", "projects"):
+
+# ------------------------------------------------------------------ RESUME PAGE
+GH_SITE = "https://nmalla7798.github.io/NMALLA.GITHUB.IO/"
+def job(t, org, when, bullets, loc=""):
+    return (f'<div class="rjob"><div class="rhead"><h3>{org}</h3><span class="when">{when}</span></div><div class="rsub"><em>{t}</em>{(" · " + loc) if loc else ""}</div><ul>'
+            + "".join(f"<li>{b}</li>" for b in bullets) + "</ul></div>")
+R_JOBS = "".join([
+ job("Senior Operations Manager", "Eclipse Advantage", "Sep 2026 – Present", [
+  "Leading the greenfield launch and operational buildout of a 1.2M-square-foot distribution facility, establishing workflows, labor plans, operating standards, leadership structure and performance mechanisms.",
+  "Directing operations supporting a workforce of 700+ employees, with accountability for staffing, productivity, safety, quality, training and day-to-day execution across a large-scale warehouse environment.",
+  "Building operating processes and management systems for site ramp-up, including workforce allocation, KPI tracking, escalation mechanisms, standard work and performance reporting.",
+  "Partnering with site leadership, client stakeholders, HR, recruiting, safety, training and operations teams to transition the facility from launch phase into stable high-volume operations.",
+  "Leading managers and frontline leadership through rapidly changing launch requirements while maintaining accountability for employee readiness, operational execution and service expectations.",
+  "Using operational data and performance trends to identify capacity constraints, labor gaps, workflow bottlenecks and improvement opportunities during site ramp."]),
+ job("Project Support Coordinator", "P&amp;L Engineering &amp; Design", "May 2026 – Sep 2026", [
+  "Oversaw day-to-day construction operations remotely in Nepal, coordinating project schedules, workforce assignments, resource allocation and execution to maintain productivity and meet project timelines.",
+  "Directed communication between contractors, suppliers, field teams and stakeholders, resolving operational issues and ensuring alignment on project milestones, deliverables and priorities.",
+  "Monitored project expenses, material procurement, labor utilization and overall progress, addressing delays and resource constraints to maintain operational efficiency and business continuity."], "Remote"),
+ job("Operations Manager", "Amazon", "May 2024 – Jul 2026", [
+  "Planned, coordinated and executed leadership and operations events at five regional fulfillment centers, using SAP and MS Teams to integrate cloud-operations processes into logistics, stakeholder communications and reporting; improved coordination through process optimization and data analysis.",
+  "Oversaw project timelines, vendor coordination and budget tracking ($3.5M+) to ensure smooth delivery and compliance with company standards.",
+  "Designed and deployed event and operational dashboards in Excel and Tableau, consolidating data for leadership review and improving visibility into logistics performance by 15% through process optimization and demand forecasting.",
+  "Partnered with HR, Marketing and Finance through MS Teams to align events with strategic goals, ensuring compliance and meeting stakeholder objectives.",
+  "Led post-event analysis using SQL and data analysis, summarized feedback into client-ready reports, and presented recommendations that senior management used to improve future events.",
+  "Managed multiple concurrent programs; used SAP and business analytics to streamline resource allocation and reporting, optimize inventory and logistics processes, and consistently meet quality, cost and efficiency KPIs."]),
+ job("Management Consultant (program)", "PwC", "May 2024", [
+  "Completed PwC's Management Consulting Program, developing skills in stakeholder engagement, qualitative analysis and structured executive communication.",
+  "Produced client-ready deliverables that captured insights and synthesized recommendations, using business analytics frameworks to support decision-making.",
+  "Applied agenda structuring and insight capture frameworks in MS Teams and Jira, producing post-session reports that facilitated executive meetings."]),
+ job("Business Consultant", "Keller Williams Realty", "Dec 2021 – Jan 2024", [
+  "Directed company-wide event coordination and technology integration projects, optimizing processes to improve collaboration and engagement across 7 offices and 200+ stakeholders.",
+  "Organized executive retreats and business planning sessions, sourced venues, coordinated participant communication via MS Teams and created agendas in PowerPoint.",
+  "Built data-driven performance dashboards (Power BI, Excel) to track event ROI and operational efficiency, cutting manual reporting by 20%.",
+  "Partnered with vendors, marketing and communications teams to design branded materials and event collateral, increasing brand consistency across events.",
+  "Delivered all projects under budget and ahead of schedule, achieving a 25% increase in attendee satisfaction ratings."])])
+resume_body = f"""{NAV()}
+<style>@media print{{nav.top,footer,.noprint{{display:none!important}}body{{font-size:11pt}}.rjob{{break-inside:avoid}}}}
+.rhead{{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}}.rhead h3{{font:700 1.1rem var(--display);margin:0}}.rsub{{color:var(--ink2);font-size:.92rem;margin:2px 0 6px}}
+.rjob{{padding:18px 0;border-bottom:1px solid var(--rule)}}.rjob ul{{margin:6px 0 0;padding-left:1.1rem;color:var(--ink2)}}.rjob li{{margin-bottom:5px;font-size:.96rem}}
+.when{{font:500 .78rem var(--mono);color:var(--muted)}}.rsec{{font:600 .78rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:34px 0 8px}}
+.skl{{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 18px;font-size:.95rem}}.skl dt{{font-weight:600}}.skl dd{{margin:0;color:var(--ink2)}}@media(max-width:700px){{.skl{{grid-template-columns:minmax(0,1fr)}}}}</style>
+<main class="wrap">
+<div class="page-h"><a class="crumb noprint" href="index.html">← Nischal Malla</a>
+<h1 style="margin-top:14px">Nischal Malla</h1>
+<p class="meta">San Jose, CA · <a href="mailto:{C.EMAIL}">{C.EMAIL}</a> · <a href="{C.LINKEDIN}" rel="noopener">LinkedIn</a> · <a href="{GH_SITE}" rel="noopener">Portfolio</a></p>
+<div class="cta noprint" style="margin-top:14px"><a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">Open résumé PDF</a><a class="btn" href="index.html#work">See the case studies</a></div></div>
+<h2 class="rsec">Summary</h2>
+<p class="lead">Operations leader with senior-level expertise in distribution operations, operations analytics and process optimization. Leads the greenfield launch of a 1.2M-square-foot facility supporting 700+ employees. Previously led Tableau and SQL dashboard development that increased logistics visibility by 15% and oversaw $3.5M+ in program budgets across five Amazon fulfillment centers. Brings data-driven process improvement and scalable operational execution.</p>
+<h2 class="rsec">Experience</h2>{R_JOBS}
+<h2 class="rsec">Education</h2>
+<div class="rjob"><div class="rhead"><h3>Illinois Institute of Technology, Chicago</h3><span class="when">May 2027</span></div><div class="rsub">Master of Science, Information Technology</div></div>
+<div class="rjob"><div class="rhead"><h3>Louisiana State University, Shreveport</h3><span class="when">Oct 2025</span></div><div class="rsub">Master of Business Administration, Project Management Concentration</div></div>
+<div class="rjob"><div class="rhead"><h3>California State University, Chico</h3></div><div class="rsub">Bachelor of Science, Business Administration</div></div>
+<h2 class="rsec">Skills</h2>
+<dl class="skl"><dt>Operations</dt><dd>Distribution operations, workforce planning, standard work, KPI tracking, escalation, risk and compliance, vendor coordination, budget management, lean and process optimization, inventory and logistics management</dd>
+<dt>Analytics</dt><dd>SQL, Python, Tableau, Power BI, Excel, forecasting, business intelligence, SAP, data analysis</dd>
+<dt>Supply chain strategy</dt><dd>Supply chain network design and optimization, supply chain strategy; Coupa Supply Chain Optimization, AIMMS, Optilogic, Lyric</dd>
+<dt>Delivery and tools</dt><dd>Agile, Scrum, Kanban, Jira, Confluence, Asana, MS Teams, SharePoint, Salesforce, Airtable, AWS Lambda, cloud operations</dd></dl>
+<h2 class="rsec">Certifications</h2>
+<ul style="color:var(--ink2)"><li>Certified Associate in Project Management (CAPM), PMI, 2024</li><li>AWS Certified Solutions Architect, Professional, 2024</li><li>Certified Sustainability Analyst, Arizona State University, 2024</li><li>OSHA 30, State of California, 2025</li></ul>
+</main>{FOOT}
+<script>{C.THEME_JS}</script>"""
+open(f"{OUT}/resume.frag.html", "w").write(C.fragment("Nischal Malla Résumé", "Résumé of Nischal Malla: senior operations manager, distribution operations, logistics analytics and supply chain strategy.", resume_body))
+for n in ("index", "pm", "projects", "resume"):
     f = open(f"{OUT}/{n}.frag.html").read()
     open(f"{OUT}/{n}.html", "w").write(C.to_full(f))
 print("pages written")

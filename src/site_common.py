@@ -77,7 +77,7 @@ a.card{color:inherit;text-decoration:none}a.card:hover{border-color:var(--accent
 .contact code{font:500 .95rem var(--mono);padding:8px 12px;border:1px solid var(--rule2);border-radius:8px;background:var(--panel)}
 footer{margin-top:70px;border-top:1px solid var(--rule);padding:26px 0 56px;color:var(--muted);font-size:.86rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.theme{font:inherit;font-size:.82rem;background:transparent;border:1px solid var(--rule2);color:var(--ink2);border-radius:999px;padding:5px 12px;cursor:pointer}
+.theme{white-space:nowrap;font:inherit;font-size:.82rem;background:transparent;border:1px solid var(--rule2);color:var(--ink2);border-radius:999px;padding:5px 12px;cursor:pointer}
 /* case-study page */
 .page-h{padding:52px 0 10px}.crumb{font:500 .8rem var(--mono);color:var(--muted);text-decoration:none}
 .page-h h1{font-size:clamp(2rem,4.6vw,3.2rem)}
